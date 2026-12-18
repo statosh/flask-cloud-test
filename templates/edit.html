@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактирование — {{ filename }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка редактора -->
+        <header class="header editor-header">
+            <a href="{{ url_for('index') }}" class="back-link">← Назад к списку</a>
+            <div class="editor-title">
+                <span class="logo-icon">✎</span>
+                <h1>{{ filename }}</h1>
+            </div>
+        </header>
+
+        <!-- Форма редактирования -->
+        <section class="editor-section">
+            <form action="{{ url_for('save_file', filename=filename) }}" method="post" class="editor-form">
+                <textarea 
+                    name="content" 
+                    class="editor-textarea" 
+                    placeholder="Начните вводить текст..."
+                    spellcheck="false">{{ content }}</textarea>
+                
+                <div class="editor-toolbar">
+                    <div class="toolbar-info">
+                        <span class="status-dot"></span>
+                        Готово к сохранению
+                    </div>
+                    <div class="toolbar-actions">
+                        <a href="{{ url_for('index') }}" class="btn btn-secondary">Отмена</a>
+                        <button type="submit" class="btn btn-success">💾 Сохранить</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <footer class="footer">
+            <p>CloudBox · Редактор текстовых файлов</p>
+        </footer>
+    </div>
+
+    <script>
+        // Поддержка Tab в textarea
+        const textarea = document.querySelector('.editor-textarea');
+        textarea.addEventListener('keydown', function(e) {
+            if (e.key === 'Tab') {
+                e.preventDefault();
+                const start = this.selectionStart;
+                const end = this.selectionEnd;
+                this.value = this.value.substring(0, start) + '    ' + this.value.substring(end);
+                this.selectionStart = this.selectionEnd = start + 4;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,461 @@
+/* ============================================
+   CloudBox — Минималистичный технологический стиль
+   Палитра: orangered, black, white, green
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-primary: #ff4500;        /* orangered */
+    --color-primary-dark: #cc3700;
+    --color-success: #2ecc71;        /* green */
+    --color-success-dark: #27ae60;
+    --color-black: #0a0a0a;
+    --color-dark: #1a1a1a;
+    --color-gray: #6c757d;
+    --color-light: #f4f5f7;
+    --color-white: #ffffff;
+    --color-border: #e1e4e8;
+
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.12);
+
+    --transition: all 0.2s ease;
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--color-light);
+    color: var(--color-black);
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 24px;
+}
+
+/* ============ Шапка ============ */
+.header {
+    background: var(--color-black);
+    color: var(--color-white);
+    padding: 32px;
+    border-radius: var(--radius-lg);
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--color-primary);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.logo-icon {
+    font-size: 32px;
+    color: var(--color-primary);
+}
+
+.logo h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 14px;
+    margin-left: 44px;
+}
+
+.editor-header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.editor-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.editor-title h1 {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 600;
+    word-break: break-all;
+}
+
+.back-link {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-size: 14px;
+    transition: var(--transition);
+    align-self: flex-start;
+}
+
+.back-link:hover {
+    color: var(--color-primary);
+}
+
+/* ============ Заголовки секций ============ */
+.section-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-black);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.file-count {
+    color: var(--color-gray);
+    font-weight: 400;
+    font-size: 14px;
+}
+
+/* ============ Загрузка ============ */
+.upload-section {
+    background: var(--color-white);
+    padding: 24px;
+    border-radius: var(--radius-md);
+    margin-bottom: 28px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-border);
+}
+
+.upload-form {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.upload-label {
+    flex: 1;
+    min-width: 240px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: var(--color-light);
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.upload-label:hover {
+    border-color: var(--color-primary);
+    background: rgba(255, 69, 0, 0.03);
+}
+
+.upload-icon {
+    font-size: 20px;
+    color: var(--color-primary);
+}
+
+.upload-text {
+    color: var(--color-gray);
+    font-size: 14px;
+}
+
+.upload-label input[type="file"] {
+    display: none;
+}
+
+/* ============ Кнопки ============ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+    font-family: inherit;
+}
+
+.btn-primary {
+    background: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn-primary:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 69, 0, 0.3);
+}
+
+.btn-success {
+    background: var(--color-success);
+    color: var(--color-white);
+}
+
+.btn-success:hover {
+    background: var(--color-success-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3);
+}
+
+.btn-danger {
+    background: transparent;
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+}
+
+.btn-danger:hover {
+    background: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn-secondary {
+    background: var(--color-white);
+    color: var(--color-black);
+    border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+    background: var(--color-light);
+    border-color: var(--color-black);
+}
+
+.btn-sm {
+    padding: 8px 14px;
+    font-size: 13px;
+}
+
+/* ============ Список файлов ============ */
+.files-section {
+    background: var(--color-white);
+    padding: 24px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-border);
+}
+
+.files-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+}
+
+.file-card {
+    background: var(--color-light);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.file-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.file-icon {
+    font-size: 28px;
+}
+
+.file-name {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-black);
+    word-break: break-all;
+    line-height: 1.4;
+}
+
+.file-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+    flex-wrap: wrap;
+}
+
+/* ============ Пустое состояние ============ */
+.empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--color-gray);
+}
+
+.empty-icon {
+    font-size: 56px;
+    margin-bottom: 12px;
+    opacity: 0.5;
+}
+
+.empty-state p {
+    font-size: 15px;
+}
+
+/* ============ Редактор ============ */
+.editor-section {
+    background: var(--color-white);
+    padding: 24px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-border);
+}
+
+.editor-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.editor-textarea {
+    width: 100%;
+    min-height: 480px;
+    padding: 20px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--color-black);
+    background: var(--color-light);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    resize: vertical;
+    transition: var(--transition);
+    outline: none;
+}
+
+.editor-textarea:focus {
+    border-color: var(--color-primary);
+    background: var(--color-white);
+    box-shadow: 0 0 0 3px rgba(255, 69, 0, 0.1);
+}
+
+.editor-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--color-light);
+    border-radius: var(--radius-sm);
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.toolbar-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--color-gray);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-success);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.toolbar-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* ============ Подвал ============ */
+.footer {
+    text-align: center;
+    padding: 24px 0 8px;
+    color: var(--color-gray);
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+/* ============ Адаптивность ============ */
+@media (max-width: 640px) {
+    .container {
+        padding: 16px;
+    }
+
+    .header {
+        padding: 24px 20px;
+    }
+
+    .logo h1 {
+        font-size: 22px;
+    }
+
+    .subtitle {
+        margin-left: 0;
+        margin-top: 4px;
+    }
+
+    .upload-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .upload-label {
+        min-width: 100%;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .editor-textarea {
+        min-height: 320px;
+        padding: 14px;
+    }
+
+    .toolbar-actions {
+        width: 100%;
+    }
+
+    .toolbar-actions .btn {
+        flex: 1;
+    }
+}
